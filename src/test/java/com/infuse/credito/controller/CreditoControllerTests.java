@@ -66,9 +66,7 @@ class CreditoControllerTest {
         mockMvc.perform(get("/creditos/{nfseNumber}", "7891011")
                        .accept(MediaType.APPLICATION_JSON))
                .andExpect(status().isOk())
-               // tamanho
                .andExpect(jsonPath("$.length()").value(2))
-               // item 0
                .andExpect(jsonPath("$[0].numeroCredito").value("123456"))
                .andExpect(jsonPath("$[0].numeroNfse").value("7891011"))
                .andExpect(jsonPath("$[0].dataConstituicao").value("2024-02-25"))
@@ -79,7 +77,6 @@ class CreditoControllerTest {
                .andExpect(jsonPath("$[0].valorFaturado").value(30000.00))
                .andExpect(jsonPath("$[0].valorDeducao").value(5000.00))
                .andExpect(jsonPath("$[0].baseCalculo").value(25000.00))
-               // item 1 (só alguns campos pra não ficar redundante)
                .andExpect(jsonPath("$[1].numeroCredito").value("789012"))
                .andExpect(jsonPath("$[1].simplesNacional").value("Não"));
     }
