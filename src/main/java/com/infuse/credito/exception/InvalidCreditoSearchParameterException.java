@@ -1,4 +1,12 @@
 package com.infuse.credito.exception;
 
-public class InvalidCreditoSearchParameterException {
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+@ResponseStatus(HttpStatus.BAD_REQUEST)
+public class InvalidCreditoSearchParameterException extends RuntimeException {
+
+    public InvalidCreditoSearchParameterException(String message) {
+        super(message);
+    }
 }

@@ -4,6 +4,12 @@ spring:
 
 server:
   port: 8080
+  servlet:
+    context-path: /api
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
 
 ---
 spring:
@@ -21,9 +27,3 @@ spring:
     hibernate:
       ddl-auto: none
     show-sql: true
-
-  sql:
-    init:
-      mode: always
-      schema-locations: classpath:schema.sql
-      data-locations: classpath:data.sql
