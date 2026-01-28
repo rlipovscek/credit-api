@@ -1,5 +1,6 @@
 package com.infuse.credito.controller;
 
+import com.infuse.credito.config.logging.messaging.kafka.KafkaLogPublisher;
 import com.infuse.credito.model.Credito;
 import com.infuse.credito.service.CreditoService;
 import org.junit.jupiter.api.DisplayName;
@@ -26,6 +27,9 @@ class CreditoControllerTest {
 
     @MockitoBean
     private CreditoService creditoService;
+
+    @MockitoBean
+    private KafkaLogPublisher kafkaLogPublisher;
 
     private static Credito credito1() {
         Credito c = new Credito();

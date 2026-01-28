@@ -1,5 +1,6 @@
 package com.infuse.credito.config;
 
+import com.infuse.credito.config.logging.messaging.kafka.KafkaLogPublisher;
 import com.infuse.credito.exception.CreditoNotFoundException;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.constraints.Min;
@@ -7,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -23,6 +25,10 @@ class GlobalExceptionHandlerTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @MockitoBean
+    private KafkaLogPublisher kafkaLogPublisher;
+
 
     @RestController
     @RequestMapping("/test")
