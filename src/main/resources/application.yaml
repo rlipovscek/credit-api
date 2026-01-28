@@ -1,21 +1,17 @@
 spring:
   application:
     name: credito
-
-server:
-  port: 8080
-  servlet:
-    context-path: /api
-  error:
-    include-message: never
-    include-stacktrace: never
-    include-binding-errors: never
-
----
-spring:
   config:
     activate:
       on-profile: dev
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    properties:
+      spring.json.add.type.headers: false
 
   datasource:
     url: jdbc:postgresql://localhost:5432/credito
@@ -26,4 +22,22 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
-    show-sql: true
+    show-sql: false
+
+app:
+  events:
+    logs-topic: app.logs
+    credito-consulta-topic: credito.consulta.realizada
+
+logging:
+  level:
+    org.apache.kafka.clients.producer.ProducerConfig: WARN
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never

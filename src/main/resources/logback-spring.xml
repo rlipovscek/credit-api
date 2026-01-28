@@ -1,0 +1,17 @@
+<configuration>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} | %-5level | %X{ip:-N/A} | %X{method:-} %X{path:-} | %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- seu appender custom (por enquanto fora) -->
+    <!-- <appender name="KAFKA" class="com.infuse.credito.config.logging.messaging.kafka.KafkaLogbackAppender"/> -->
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <!-- <appender-ref ref="KAFKA"/> -->
+    </root>
+
+</configuration>
