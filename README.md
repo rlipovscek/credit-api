@@ -7,9 +7,6 @@ A API permite buscar créditos pelo **número da NFS-e** ou pelo **número do cr
 O objetivo é demonstrar boas práticas de desenvolvimento, organização de código e uso de tecnologias atuais.
 
 ---
-Claro — vou deixar isso **mais claro, profissional e direto**, no padrão de README técnico que avaliador gosta de ver 👌
-
----
 
 ## Executando o projeto
 
@@ -17,6 +14,14 @@ Claro — vou deixar isso **mais claro, profissional e direto**, no padrão de R
 
 O projeto utiliza **PostgreSQL** e **Kafka** via Docker.
 Para iniciar os serviços necessários, execute:
+
+A comunicação entre os containers é feito pela rece **credito-net** então devemos cria-la
+
+```bash
+docker network create credito-net
+```
+
+Então subimos a infra e o projeto para acesso via docker
 
 ```bash
 docker compose up -d
@@ -27,6 +32,8 @@ Isso irá subir:
 * Banco de dados PostgreSQL
 * Broker Kafka
 * Kafka UI (para inspeção de mensagens)
+* Aplicação JAVA
+* Rede para comunicação entre os containers
 
 ---
 
@@ -66,6 +73,29 @@ Para visualizá-los:
    ```
 5. Clique em **Messages** para visualizar os eventos de log publicados
 
+
+---
+## Documentação
+
+O acesso a documentação do projeto está disponível em
+
+   ```
+   http://localhost:8080/api/swagger-ui/index.html
+   ```
+
+Para a consulta por nota fiscal devemos usar o curl:
+
+   ```
+   curl --location 'http://localhost:8080/api/creditos/7891011' \
+--header 'accept: application/json'
+   ```
+
+Para consulta por número do creduto devemos usar a cunsulta peo curl:
+
+   ```
+   curl --location 'http://localhost:8080/api/creditos/credito/123456' \
+--header 'accept: application/json'
+   ```
 
 ---
 
@@ -115,7 +145,4 @@ A aplicação segue uma **arquitetura em camadas**, inspirada em princípios de 
 - **Repository**: acesso a dados
 - **Domain**: entidades de negócio
 - **Infrastructure**: integrações externas (banco, mensageria)
-
-Essa separação facilita manutenção, testes e evolução do sistema.
-
 ---

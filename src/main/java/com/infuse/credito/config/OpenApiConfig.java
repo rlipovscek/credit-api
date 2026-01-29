@@ -42,7 +42,7 @@ public class OpenApiConfig {
     private List<Server> buildServers() {
         return List.of(
                 new Server()
-                        .url("http://localhost:8080")
+                        .url("http://localhost:8080/api")
                         .description("Ambiente Local"),
                 new Server()
                         .url("https://api.infuse.com.br")
